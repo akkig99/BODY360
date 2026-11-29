@@ -5,305 +5,505 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101410">
-<title>BODY360</title>
+<title>BODY360 | Fitness & Nutrition</title>
+
 <style>
 :root {
-  --bg:#101410;
-  --panel:#1b211c;
-  --green:#b5f56c;
-  --muted:#9ba69b;
-  --white:#f5f7f2;
+ --bg:#101410;
+ --panel:#1b211c;
+ --panel2:#252e26;
+ --green:#b5f56c;
+ --white:#f5f7f2;
+ --muted:#a1ada1;
+ --border:#354036;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 }
-header {
-  padding:22px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #303a30;
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px;border-bottom:1px solid var(--border);
+ position:sticky;top:0;background:var(--bg);z-index:5;
 }
-.logo {font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span {color:var(--green)}
-select,input {
-  background:#252d26;
-  color:white;
-  border:1px solid #3b493a;
-  border-radius:10px;
-  padding:12px;
-  width:100%;
-  font-size:15px;
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--green)}
+select,input{
+ width:100%;padding:13px;background:var(--panel2);
+ color:white;border:1px solid var(--border);
+ border-radius:11px;font-size:15px;
 }
-header select {width:auto}
-main {padding:18px;max-width:700px;margin:auto}
-h1 {font-size:27px;margin-bottom:6px}
-h2 {font-size:19px}
-p {color:var(--muted);line-height:1.5}
-.hero {
-  background:linear-gradient(135deg,#273c24,#18231b);
-  border:1px solid #455d38;
-  border-radius:20px;
-  padding:22px;
-  margin:18px 0;
+header select{width:auto;max-width:125px}
+main{max-width:750px;margin:auto;padding:17px}
+nav{
+ display:flex;overflow-x:auto;gap:8px;padding:12px 15px;
+ background:var(--bg);position:sticky;top:65px;z-index:4;
+ border-bottom:1px solid var(--border);
 }
-.hero h2 {font-size:25px;margin:5px 0;color:var(--green)}
-.tag {color:var(--green);font-size:12px;font-weight:bold}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+nav button{
+ white-space:nowrap;width:auto;margin:0;
+ background:var(--panel2);color:white;padding:11px 15px;
 }
-.card {
-  background:var(--panel);
-  padding:16px;
-  border-radius:15px;
-  border:1px solid #303a30;
-  margin-bottom:14px;
+nav button.active{background:var(--green);color:#172014}
+button{
+ width:100%;border:0;border-radius:11px;padding:14px;
+ background:var(--green);color:#172014;font-weight:800;
+ font-size:15px;margin-top:12px;cursor:pointer;
 }
-.metric {font-size:25px;color:var(--green);font-weight:bold}
-label {display:block;margin:13px 0 7px;color:#dce5d8}
-button {
-  background:var(--green);
-  color:#172014;
-  border:0;
-  border-radius:12px;
-  padding:14px;
-  font-size:15px;
-  font-weight:bold;
-  width:100%;
-  margin-top:15px;
-  cursor:pointer;
+button.secondary{background:var(--panel2);color:white}
+h1{font-size:27px;margin:8px 0}
+h2{font-size:19px}
+p{color:var(--muted);line-height:1.5}
+label{display:block;margin:14px 0 7px;color:#dce5d8}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:16px;margin:13px 0;
 }
-nav {
-  display:flex;
-  overflow-x:auto;
-  gap:8px;
-  padding:12px 18px;
-  position:sticky;
-  top:0;
-  background:var(--bg);
-  z-index:2;
+.hero{
+ background:linear-gradient(135deg,#293d25,#18231b);
+ border:1px solid #506b42;border-radius:20px;
+ padding:23px;margin:18px 0;
 }
-nav button {
-  width:auto;
-  white-space:nowrap;
-  margin:0;
-  padding:10px 14px;
-  background:#252d26;
-  color:white;
-}
-nav button.active {background:var(--green);color:#172014}
-section {scroll-margin-top:75px;margin-bottom:28px}
-.result {display:none}
-.small {font-size:12px;color:var(--muted)}
-footer {text-align:center;padding:25px;color:var(--muted)}
+.hero h2{font-size:28px;color:var(--green)}
+.tag{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{font-size:24px;font-weight:800;color:var(--green);overflow-wrap:anywhere}
+.small{font-size:12px;color:var(--muted)}
+section{display:none;scroll-margin-top:130px}
+.stat{background:var(--panel2);padding:13px;border-radius:12px}
+.food-title{font-size:18px;font-weight:800}
+.result{display:none}
+footer{text-align:center;color:var(--muted);padding:30px}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">BODY<span>360</span></div>
-  <select id="language" onchange="changeLanguage()">
-    <option value="en">English</option>
-    <option value="gu">ગુજરાતી</option>
-    <option value="hi">हिन्दी</option>
-  </select>
+ <div class="logo">BODY<span>360</span></div>
+ <select id="language" onchange="setLanguage(this.value)">
+  <option value="en">English</option>
+  <option value="gu">ગુજરાતી</option>
+  <option value="hi">हिन्दी</option>
+ </select>
 </header>
 
-<nav>
-  <button class="active" onclick="showSection('home',this)">Home</button>
-  <button onclick="showSection('body',this)">My Body</button>
-  <button onclick="showSection('goals',this)">Goals</button>
-  <button onclick="showSection('workout',this)">Workout</button>
+<nav id="navigation">
+ <button class="active" data-page="home" onclick="go('home',this)">Home</button>
+ <button data-page="body" onclick="go('body',this)">My Body</button>
+ <button data-page="goals" onclick="go('goals',this)">Goals</button>
+ <button data-page="foods" onclick="go('foods',this)">Food</button>
+ <button data-page="workout" onclick="go('workout',this)">Workout</button>
+ <button data-page="progress" onclick="go('progress',this)">Progress</button>
 </nav>
 
 <main>
+
+<!-- HOME -->
 <section id="home">
-  <p class="tag">YOUR BODY. YOUR RULES.</p>
-  <h1 id="welcome">Welcome to BODY360</h1>
-  <p>Your personal fitness and nutrition companion.</p>
+ <div class="tag">YOUR BODY. YOUR RULES.</div>
+ <h1 data-i18n="welcome">Welcome to BODY360</h1>
+ <p data-i18n="subtitle">Your personal fitness and nutrition companion.</p>
 
-  <div class="hero">
-    <div class="tag">YOUR TRANSFORMATION STARTS HERE</div>
-    <h2>BUILD YOUR BEST SELF.</h2>
-    <p>Track your body. Understand your nutrition. Train with purpose.</p>
-    <button onclick="showSection('body',document.querySelectorAll('nav button')[1])">Set up my body profile</button>
-  </div>
+ <div class="hero">
+  <div class="tag">BODY360 TRANSFORMATION</div>
+  <h2>BUILD YOUR BEST SELF.</h2>
+  <p>Eat smarter. Train better. Track your progress.</p>
+  <button onclick="go('body')">Set up my profile</button>
+ </div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="small">BMI</div>
-      <div class="metric" id="homeBMI">--</div>
-      <p>Body mass index</p>
-    </div>
-    <div class="card">
-      <div class="small">DAILY CALORIES</div>
-      <div class="metric" id="homeCalories">--</div>
-      <p>Estimated maintenance</p>
-    </div>
-  </div>
+ <h2>Your body overview</h2>
+ <div class="grid">
+  <div class="stat"><p>BMI</p><div class="metric" id="dashBMI">--</div></div>
+  <div class="stat"><p>Weight</p><div class="metric" id="dashWeight">--</div></div>
+  <div class="stat"><p>Maintenance kcal</p><div class="metric" id="dashTDEE">--</div></div>
+  <div class="stat"><p>Daily protein</p><div class="metric" id="dashProtein">--</div></div>
+ </div>
+
+ <div class="card">
+  <h2>Your current goal</h2>
+  <div id="dashGoal">Set your fitness goal to get started.</div>
+  <button class="secondary" onclick="go('goals')">Manage goals</button>
+ </div>
+
+ <div class="card">
+  <h2>Explore BODY360</h2>
+  <p>Discover recipes, nutrition and exercise plans.</p>
+  <button onclick="go('foods')">Explore food library</button>
+  <button class="secondary" onclick="go('workout')">Explore workouts</button>
+ </div>
 </section>
 
+<!-- BODY PROFILE -->
 <section id="body">
-  <h1>My Body Profile</h1>
-  <p>Enter your details to calculate your body measurements and energy needs.</p>
+ <div class="tag">YOUR PERSONAL PROFILE</div>
+ <h1>My Body</h1>
+ <p>Enter your details to calculate your body and nutrition requirements.</p>
 
-  <div class="card">
-    <label>Age (years)</label>
-    <input id="age" type="number" min="15" max="100" placeholder="Example: 26">
-    <label>Sex used for calorie equation</label>
-    <select id="sex">
-      <option value="male">Male</option>
-      <option value="female">Female</option>
-    </select>
-    <label>Height (cm)</label>
-    <input id="height" type="number" placeholder="Example: 170">
-    <label>Weight (kg)</label>
-    <input id="weight" type="number" step="0.1" placeholder="Example: 86">
-    <label>Activity level</label>
-    <select id="activity">
-      <option value="1.2">Mostly sitting / little exercise</option>
-      <option value="1.375">Light exercise 1–3 days/week</option>
-      <option value="1.55">Moderate exercise 3–5 days/week</option>
-      <option value="1.725">Hard exercise 6–7 days/week</option>
-      <option value="1.9">Very intense training / physical job</option>
-    </select>
-    <button onclick="calculate()">Calculate my body</button>
-  </div>
+ <div class="card">
+  <label>Age (years)</label>
+  <input id="age" type="number" min="15" max="100" placeholder="Example: 26">
 
-  <div class="card result" id="results">
-    <h2>Your results</h2>
-    <div class="grid">
-      <div><p>BMI</p><div class="metric" id="bmi">--</div></div>
-      <div><p>BMR</p><div class="metric" id="bmr">--</div></div>
-      <div><p>Maintenance calories</p><div class="metric" id="tdee">--</div></div>
-      <div><p>Suggested protein range</p><div class="metric" id="protein">--</div></div>
-    </div>
-    <p id="bmiText"></p>
-    <p class="small">These are estimates, not medical assessments. BMI is a screening measure, not a direct measurement of body fat.</p>
+  <label>Sex used for calorie equation</label>
+  <select id="sex">
+   <option value="male">Male</option>
+   <option value="female">Female</option>
+  </select>
+
+  <label>Height (cm)</label>
+  <input id="height" type="number" placeholder="Example: 170">
+
+  <label>Weight (kg)</label>
+  <input id="weight" type="number" step="0.1" placeholder="Example: 86">
+
+  <label>Activity level</label>
+  <select id="activity">
+   <option value="1.2">Sedentary</option>
+   <option value="1.375">Light activity</option>
+   <option value="1.55">Moderate activity</option>
+   <option value="1.725">Very active</option>
+   <option value="1.9">Extremely active</option>
+  </select>
+
+  <button onclick="calculate()">Calculate my body</button>
+ </div>
+
+ <div class="card result" id="bodyResults">
+  <h2>Your body report</h2>
+  <div class="grid">
+   <div class="stat"><p>BMI</p><div class="metric" id="bmi">--</div></div>
+   <div class="stat"><p>BMR kcal</p><div class="metric" id="bmr">--</div></div>
+   <div class="stat"><p>Maintenance kcal</p><div class="metric" id="tdee">--</div></div>
+   <div class="stat"><p>Protein range</p><div class="metric" id="protein">--</div></div>
   </div>
+  <p id="bmiStatus"></p>
+  <p class="small">Calculations are estimates, not medical diagnoses or personalised medical advice.</p>
+ </div>
 </section>
 
+<!-- GOALS -->
 <section id="goals">
-  <h1>Choose Your Goal</h1>
-  <p>Your goal helps shape your future diet and workout recommendations.</p>
-  <div class="card">
-    <label>What do you want to achieve?</label>
-    <select id="goal">
-      <option value="fat">Fat loss</option>
-      <option value="weight">Weight loss</option>
-      <option value="muscle">Muscle building</option>
-      <option value="fitness">General fitness</option>
-    </select>
-    <label>Target weight (kg)</label>
-    <input id="target" type="number" placeholder="Enter target weight">
-    <button onclick="saveGoal()">Save my goal</button>
-    <p id="goalMessage"></p>
-  </div>
+ <div class="tag">YOUR TRANSFORMATION</div>
+ <h1>Fitness Goals</h1>
+ <div class="card">
+  <label>Choose your main goal</label>
+  <select id="goal">
+   <option value="Fat loss">Fat loss</option>
+   <option value="Weight loss">Weight loss</option>
+   <option value="Muscle building">Muscle building</option>
+   <option value="Body recomposition">Body recomposition</option>
+   <option value="General fitness">General fitness</option>
+  </select>
+
+  <label>Target weight (kg)</label>
+  <input id="targetWeight" type="number" step="0.1" placeholder="Example: 70">
+
+  <label>Preferred training place</label>
+  <select id="trainingPlace">
+   <option value="Gym">Gym</option>
+   <option value="Home">Home</option>
+   <option value="Both">Both</option>
+  </select>
+
+  <button onclick="saveGoal()">Save my goal</button>
+  <p id="goalStatus"></p>
+ </div>
 </section>
 
-<section id="workout">
-  <h1>Workout Centre</h1>
-  <p>Explore the training styles you can add to your personal plan.</p>
-  <div class="card">
-    <h2>🏋️ Muscle building</h2>
-    <p>Resistance training, progressive overload and recovery.</p>
-  </div>
-  <div class="card">
-    <h2>🏃 Fat loss fitness</h2>
-    <p>Strength training, walking and suitable cardio.</p>
-  </div>
-  <div class="card">
-    <h2>🏠 Home workouts</h2>
-    <p>Bodyweight squats, wall push-ups, lunges and core exercises.</p>
-  </div>
-  <p class="small">Exercise plans will be personalised in a future version.</p>
+<!-- FOOD LIBRARY -->
+<section id="foods">
+ <div class="tag">NUTRITION LIBRARY</div>
+ <h1>Food Database</h1>
+ <p>Explore Gujarati, Indian and international foods.</p>
+
+ <div class="card">
+  <label>Search food</label>
+  <input id="foodSearch" type="search"
+   placeholder="Search roti, dal, paneer..."
+   oninput="renderFoods()">
+
+  <label>Category</label>
+  <select id="foodCategory" onchange="renderFoods()">
+   <option value="All">All foods</option>
+   <option value="Gujarati">Gujarati</option>
+   <option value="Indian">Indian</option>
+   <option value="International">International</option>
+  </select>
+
+  <label>Food type</label>
+  <select id="foodType" onchange="renderFoods()">
+   <option value="All">All types</option>
+   <option value="vegetarian">Vegetarian</option>
+   <option value="non-vegetarian">Non-vegetarian</option>
+  </select>
+ </div>
+
+ <p id="foodCount" class="small"></p>
+ <div id="foodResults"></div>
 </section>
+
+<!-- WORKOUT -->
+<section id="workout">
+ <div class="tag">TRAIN WITH PURPOSE</div>
+ <h1>Workout Centre</h1>
+ <p>Explore different training styles.</p>
+
+ <div class="card">
+  <h2>🏋️ Muscle Building</h2>
+  <p>Strength training, progressive overload and recovery.</p>
+  <p>Examples: Squats, bench press, rows and shoulder press.</p>
+ </div>
+ <div class="card">
+  <h2>🔥 Fat Loss</h2>
+  <p>Strength training, walking and appropriate cardio.</p>
+  <p>Examples: Brisk walking, cycling and resistance exercises.</p>
+ </div>
+ <div class="card">
+  <h2>🏠 Home Fitness</h2>
+  <p>Bodyweight training for home.</p>
+  <p>Examples: Squats, wall push-ups, lunges and planks.</p>
+ </div>
+ <div class="card">
+  <h2>💪 General Fitness</h2>
+  <p>Build endurance, mobility, strength and healthy habits.</p>
+ </div>
+ <p class="small">These are exercise categories, not yet personalised workout prescriptions.</p>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress">
+ <div class="tag">YOUR JOURNEY</div>
+ <h1>Progress Tracker</h1>
+ <p>Record your weight and monitor your changes over time.</p>
+
+ <div class="card">
+  <label>Today's weight (kg)</label>
+  <input id="progressWeight" type="number" step="0.1" placeholder="Enter weight">
+  <label>Waist measurement (cm) (optional)</label>
+  <input id="waist" type="number" step="0.1" placeholder="Enter waist">
+  <button onclick="addProgress()">Save today's progress</button>
+  <p id="progressStatus"></p>
+ </div>
+
+ <div class="card">
+  <h2>Weight history</h2>
+  <div id="history"></div>
+ </div>
+</section>
+
 </main>
 
 <footer>BODY360 · Your body, your journey.</footer>
 
+<!-- FOOD DATA -->
+<script src="foods.js"></script>
+
 <script>
-function showSection(id,button) {
-  document.querySelectorAll('main section').forEach(s=>s.style.display='none');
-  document.getElementById(id).style.display='block';
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
-  window.scrollTo(0,0);
-}
-showSection('home',document.querySelector('nav button'));
-
-function calculate() {
-  const age=Number(document.getElementById('age').value);
-  const height=Number(document.getElementById('height').value);
-  const weight=Number(document.getElementById('weight').value);
-  const sex=document.getElementById('sex').value;
-  const activity=Number(document.getElementById('activity').value);
-
-  if(!age||!height||!weight||age<15||height<100||weight<25) {
-    alert('Please enter valid age, height and weight.');
-    return;
-  }
-
-  const bmi=weight/((height/100)**2);
-  const bmr=10*weight+6.25*height-5*age+(sex==='male'?5:-161);
-  const tdee=bmr*activity;
-  const proteinLow=Math.round(weight*1.2);
-  const proteinHigh=Math.round(weight*1.6);
-
-  document.getElementById('bmi').textContent=bmi.toFixed(1);
-  document.getElementById('bmr').textContent=Math.round(bmr);
-  document.getElementById('tdee').textContent=Math.round(tdee);
-  document.getElementById('protein').textContent=proteinLow+'–'+proteinHigh+'g';
-  document.getElementById('homeBMI').textContent=bmi.toFixed(1);
-  document.getElementById('homeCalories').textContent=Math.round(tdee);
-  document.getElementById('bmiText').textContent=
-    bmi<18.5?'BMI category: Underweight':
-    bmi<25?'BMI category: Healthy range':
-    bmi<30?'BMI category: Overweight':'BMI category: Obesity range';
-
-  document.getElementById('results').style.display='block';
-
-  localStorage.setItem('body360Profile',JSON.stringify({
-    age,height,weight,sex,activity
-  }));
-}
-
-function saveGoal() {
-  const goal=document.getElementById('goal').value;
-  const target=document.getElementById('target').value;
-  localStorage.setItem('body360Goal',JSON.stringify({goal,target}));
-  document.getElementById('goalMessage').textContent=
-    'Your goal has been saved on this device!';
-}
-
-const translations={
-  en:{welcome:'Welcome to BODY360'},
-  gu:{welcome:'BODY360 માં આપનું સ્વાગત છે'},
-  hi:{welcome:'BODY360 में आपका स्वागत है'}
+const translations = {
+ en:{
+  welcome:"Welcome to BODY360",
+  subtitle:"Your personal fitness and nutrition companion."
+ },
+ gu:{
+  welcome:"BODY360 માં આપનું સ્વાગત છે",
+  subtitle:"તમારી વ્યક્તિગત ફિટનેસ અને પોષણ સહાયક."
+ },
+ hi:{
+  welcome:"BODY360 में आपका स्वागत है",
+  subtitle:"आपका व्यक्तिगत फिटनेस और पोषण साथी।"
+ }
 };
 
-function changeLanguage() {
-  const lang=document.getElementById('language').value;
-  document.getElementById('welcome').textContent=translations[lang].welcome;
-  localStorage.setItem('body360Language',lang);
+function setLanguage(lang){
+ localStorage.setItem("body360Language",lang);
+ document.getElementById("welcome").textContent=translations[lang].welcome;
+ document.getElementById("subtitle").textContent=translations[lang].subtitle;
 }
 
-const savedProfile=JSON.parse(localStorage.getItem('body360Profile')||'null');
-if(savedProfile) {
-  ['age','height','weight','sex','activity'].forEach(key=>{
-    document.getElementById(key).value=savedProfile[key];
-  });
+function go(id,button){
+ document.querySelectorAll("main section").forEach(s=>s.style.display="none");
+ document.getElementById(id).style.display="block";
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ const active=button || document.querySelector('[data-page="'+id+'"]');
+ if(active)active.classList.add("active");
+ window.scrollTo(0,0);
 }
-const savedLanguage=localStorage.getItem('body360Language');
-if(savedLanguage) {
-  document.getElementById('language').value=savedLanguage;
-  changeLanguage();
+
+function calculate(){
+ const age=Number(document.getElementById("age").value);
+ const height=Number(document.getElementById("height").value);
+ const weight=Number(document.getElementById("weight").value);
+ const sex=document.getElementById("sex").value;
+ const activity=Number(document.getElementById("activity").value);
+
+ if(!age||!height||!weight||age<15||age>100||height<100||height>250||weight<25||weight>350){
+  alert("Please enter valid age, height and weight.");
+  return;
+ }
+
+ const bmi=weight/((height/100)**2);
+ const bmr=10*weight+6.25*height-5*age+(sex==="male"?5:-161);
+ const tdee=bmr*activity;
+ const low=Math.round(weight*1.2);
+ const high=Math.round(weight*1.6);
+
+ document.getElementById("bmi").textContent=bmi.toFixed(1);
+ document.getElementById("bmr").textContent=Math.round(bmr);
+ document.getElementById("tdee").textContent=Math.round(tdee);
+ document.getElementById("protein").textContent=low+"–"+high+"g";
+
+ document.getElementById("bmiStatus").textContent=
+ bmi<18.5?"BMI: Underweight range":
+ bmi<25?"BMI: Healthy range":
+ bmi<30?"BMI: Overweight range":"BMI: Obesity range";
+
+ document.getElementById("bodyResults").style.display="block";
+
+ const profile={age,height,weight,sex,activity,bmi,bmr,tdee,low,high};
+ localStorage.setItem("body360Profile",JSON.stringify(profile));
+ updateDashboard();
 }
+
+function saveGoal(){
+ const data={
+  goal:document.getElementById("goal").value,
+  target:document.getElementById("targetWeight").value,
+  place:document.getElementById("trainingPlace").value
+ };
+ localStorage.setItem("body360Goal",JSON.stringify(data));
+ document.getElementById("goalStatus").textContent="Your goal has been saved!";
+ updateDashboard();
+}
+
+function updateDashboard(){
+ const p=JSON.parse(localStorage.getItem("body360Profile")||"null");
+ if(p){
+  document.getElementById("dashBMI").textContent=p.bmi.toFixed(1);
+  document.getElementById("dashWeight").textContent=p.weight+" kg";
+  document.getElementById("dashTDEE").textContent=Math.round(p.tdee);
+  document.getElementById("dashProtein").textContent=p.low+"–"+p.high+"g";
+ }
+ const g=JSON.parse(localStorage.getItem("body360Goal")||"null");
+ if(g){
+  document.getElementById("dashGoal").textContent=
+   g.goal+" · Target: "+(g.target||"Not set")+" kg";
+ }
+}
+
+function renderFoods(){
+ const all=window.BODY360_FOODS||[];
+ const search=document.getElementById("foodSearch").value.trim().toLowerCase();
+ const category=document.getElementById("foodCategory").value;
+ const type=document.getElementById("foodType").value;
+
+ const results=all.filter(f=>{
+  const name=[f.name,f.gu,f.hi].filter(Boolean).join(" ").toLowerCase();
+  return name.includes(search)&&
+   (category==="All"||f.category===category)&&
+   (type==="All"||f.type===type);
+ });
+
+ document.getElementById("foodCount").textContent=results.length+" foods found";
+
+ const container=document.getElementById("foodResults");
+
+ if(!all.length){
+  container.textContent="Food database could not load. Please check foods.js.";
+  return;
+ }
+
+ container.innerHTML=results.map(f=>{
+  const serving=Number(f.serving)||100;
+  const factor=serving/100;
+  const lang=document.getElementById("language").value;
+  const name=lang==="gu"?(f.gu||f.name):lang==="hi"?(f.hi||f.name):f.name;
+
+  const kcal=Math.round(f.kcal*factor);
+  const protein=(f.protein*factor).toFixed(1);
+  const carbs=(f.carbs*factor).toFixed(1);
+  const fat=(f.fat*factor).toFixed(1);
+
+  return `<div class="card">
+   <div class="tag">${f.category}</div>
+   <div class="food-title"></div>
+   <p>${serving} g serving</p>
+   <div class="grid">
+    <div class="stat"><div class="metric">${kcal}</div><p>Calories kcal</p></div>
+    <div class="stat"><div class="metric">${protein}g</div><p>Protein</p></div>
+    <div class="stat"><div class="metric">${carbs}g</div><p>Carbohydrates</p></div>
+    <div class="stat"><div class="metric">${fat}g</div><p>Fat</p></div>
+   </div>
+  </div>`;
+ }).join("");
+
+ container.querySelectorAll(".food-title").forEach((el,i)=>{
+  el.textContent=(()=> {
+   const f=results[i],lang=document.getElementById("language").value;
+   return lang==="gu"?(f.gu||f.name):lang==="hi"?(f.hi||f.name):f.name;
+  })();
+ });
+
+ if(!results.length)container.textContent="No foods found. Try another search.";
+}
+
+function addProgress(){
+ const weight=Number(document.getElementById("progressWeight").value);
+ const waist=Number(document.getElementById("waist").value);
+ if(!weight||weight<25||weight>350){
+  alert("Please enter a valid weight.");
+  return;
+ }
+ const history=JSON.parse(localStorage.getItem("body360History")||"[]");
+ history.push({
+  date:new Date().toLocaleDateString(),
+  weight,waist:waist||null
+ });
+ localStorage.setItem("body360History",JSON.stringify(history));
+ document.getElementById("progressStatus").textContent="Progress saved successfully!";
+ document.getElementById("progressWeight").value="";
+ document.getElementById("waist").value="";
+ renderHistory();
+}
+
+function renderHistory(){
+ const history=JSON.parse(localStorage.getItem("body360History")||"[]");
+ document.getElementById("history").innerHTML=history.length?
+ history.slice().reverse().map(h=>
+  `<div class="stat" style="margin:8px 0">
+   <strong>${h.weight} kg</strong>
+   <span class="small"> · ${h.date}</span>
+   ${h.waist?'<p>Waist: '+h.waist+' cm</p>':""}
+  </div>`
+ ).join(""):"No progress records yet.";
+}
+
+const savedProfile=JSON.parse(localStorage.getItem("body360Profile")||"null");
+if(savedProfile){
+ ["age","height","weight","sex","activity"].forEach(k=>{
+  document.getElementById(k).value=savedProfile[k];
+ });
+ document.getElementById("bodyResults").style.display="block";
+ document.getElementById("bmi").textContent=savedProfile.bmi.toFixed(1);
+ document.getElementById("bmr").textContent=Math.round(savedProfile.bmr);
+ document.getElementById("tdee").textContent=Math.round(savedProfile.tdee);
+ document.getElementById("protein").textContent=savedProfile.low+"–"+savedProfile.high+"g";
+}
+
+const savedGoal=JSON.parse(localStorage.getItem("body360Goal")||"null");
+if(savedGoal){
+ document.getElementById("goal").value=savedGoal.goal;
+ document.getElementById("targetWeight").value=savedGoal.target;
+ document.getElementById("trainingPlace").value=savedGoal.place;
+}
+
+const lang=localStorage.getItem("body360Language")||"en";
+document.getElementById("language").value=lang;
+setLanguage(lang);
+updateDashboard();
+renderHistory();
+go("home");
 </script>
 </body>
 </html>
