@@ -1,509 +1,225 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101410">
-<title>BODY360 | Fitness & Nutrition</title>
+window.BODY360_FOODS = [
+  // GUJARATI FOODS (1–40)
+  [1,"Bajra Rotla","બાજરીનો રોટલો","बाजरे की रोटी","Gujarati",60,250,7.5,50,3.5,"vegetarian"],
+  [2,"Jowar Roti","જુવારની રોટલી","ज्वार की रोटी","Gujarati",60,220,6.5,45,2,"vegetarian"],
+  [3,"Gujarati Thepla","થેપલા","थेपला","Gujarati",50,270,7,36,11,"vegetarian"],
+  [4,"Khaman Dhokla","ખમણ ઢોકળા","खमण ढोकला","Gujarati",100,160,8,24,4,"vegetarian"],
+  [5,"White Dhokla","ઇડડા ઢોકળા","इडड़ा ढोकला","Gujarati",100,150,7,27,2,"vegetarian"],
+  [6,"Gujarati Handvo","હાંડવો","हांडवो","Gujarati",100,220,8,30,8,"vegetarian"],
+  [7,"Gujarati Khichdi","ગુજરાતી ખીચડી","गुजराती खिचड़ी","Gujarati",150,130,4.5,24,2,"vegetarian"],
+  [8,"Gujarati Kadhi","ગુજરાતી કઢી","गुजराती कढ़ी","Gujarati",150,75,3,9,3,"vegetarian"],
+  [9,"Gujarati Dal","ગુજરાતી દાળ","गुजराती दाल","Gujarati",150,110,6,17,2,"vegetarian"],
+  [10,"Sev Tameta","સેવ ટામેટા","सेव टमाटर","Gujarati",150,150,4,14,9,"vegetarian"],
+  [11,"Undhiyu","ઊંધિયું","उंधियू","Gujarati",150,160,5,18,8,"vegetarian"],
+  [12,"Ringan No Olo","રીંગણનો ઓળો","बैंगन का भरता","Gujarati",150,110,3,12,6,"vegetarian"],
+  [13,"Gujarati Dal Dhokli","દાળ ઢોકળી","दाल ढोकली","Gujarati",150,150,6,25,3,"vegetarian"],
+  [14,"Methi Thepla","મેથીના થેપલા","मेथी थेपला","Gujarati",50,265,7,35,10,"vegetarian"],
+  [15,"Muthiya","મુઠિયા","मुठिया","Gujarati",100,190,6,27,7,"vegetarian"],
+  [16,"Patra","પાત્રા","पात्रा","Gujarati",100,180,5,28,6,"vegetarian"],
+  [17,"Fafda","ફાફડા","फाफड़ा","Gujarati",50,500,10,55,27,"vegetarian"],
+  [18,"Jalebi","જલેબી","जलेबी","Gujarati",50,400,3,75,10,"vegetarian"],
+  [19,"Gujarati Khichu","ખીચુ","खीचू","Gujarati",100,120,2,26,1,"vegetarian"],
+  [20,"Sev Khamani","સેવ ખમણી","सेव खमणी","Gujarati",100,220,9,25,9,"vegetarian"],
+  [21,"Lilva Kachori","લીલવા કચોરી","लीलवा कचौरी","Gujarati",100,290,8,35,13,"vegetarian"],
+  [22,"Dalwada","દાળવડા","दाल वड़ा","Gujarati",100,300,12,30,15,"vegetarian"],
+  [23,"Bhakri","ભાખરી","भाखरी","Gujarati",50,350,9,65,6,"vegetarian"],
+  [24,"Rotli","રોટલી","रोटी","Gujarati",40,270,8,50,3,"vegetarian"],
+  [25,"Bharela Ringan","ભરેલા રીંગણ","भरवां बैंगन","Gujarati",150,140,3,12,9,"vegetarian"],
+  [26,"Gujarati Chana","ચણા","गुजराती चना","Gujarati",150,160,8,25,3,"vegetarian"],
+  [27,"Khatti Meethi Dal","ખાટી મીઠી દાળ","खट्टी मीठी दाल","Gujarati",150,105,5,18,2,"vegetarian"],
+  [28,"Gujarati Batata Nu Shaak","બટાકાનું શાક","आलू की सब्जी","Gujarati",150,130,3,20,5,"vegetarian"],
+  [29,"Tindora Shaak","ટીંડોળાનું શાક","कुंदरू की सब्जी","Gujarati",150,90,2,10,5,"vegetarian"],
+  [30,"Bhinda Shaak","ભીંડાનું શાક","भिंडी की सब्जी","Gujarati",150,100,3,12,5,"vegetarian"],
+  [31,"Gujarati Kadhi Khichdi","કઢી ખીચડી","कढ़ी खिचड़ी","Gujarati",250,125,4,22,3,"vegetarian"],
+  [32,"Doodhpak","દૂધપાક","दूधपाक","Gujarati",100,180,5,25,7,"vegetarian"],
+  [33,"Shrikhand","શ્રીખંડ","श्रीखंड","Gujarati",100,250,7,35,9,"vegetarian"],
+  [34,"Basundi","બાસુંદી","बासुंदी","Gujarati",100,180,6,22,8,"vegetarian"],
+  [35,"Mohanthal","મોહનથાળ","मोहनथाल","Gujarati",50,450,8,50,25,"vegetarian"],
+  [36,"Chorafali","ચોરાફળી","चोराफली","Gujarati",50,480,10,55,24,"vegetarian"],
+  [37,"Ganthiya","ગાંઠિયા","गांठिया","Gujarati",50,500,10,50,28,"vegetarian"],
+  [38,"Khandvi","ખાંડવી","खंडवी","Gujarati",100,180,7,22,7,"vegetarian"],
+  [39,"Gujarati Puran Poli","પુરણપોળી","पूरन पोली","Gujarati",80,300,7,50,8,"vegetarian"],
+  [40,"Sukhdi","સુખડી","सुखड़ी","Gujarati",50,450,6,55,23,"vegetarian"],
 
-<style>
-:root {
- --bg:#101410;
- --panel:#1b211c;
- --panel2:#252e26;
- --green:#b5f56c;
- --white:#f5f7f2;
- --muted:#a1ada1;
- --border:#354036;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
-}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:18px;border-bottom:1px solid var(--border);
- position:sticky;top:0;background:var(--bg);z-index:5;
-}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--green)}
-select,input{
- width:100%;padding:13px;background:var(--panel2);
- color:white;border:1px solid var(--border);
- border-radius:11px;font-size:15px;
-}
-header select{width:auto;max-width:125px}
-main{max-width:750px;margin:auto;padding:17px}
-nav{
- display:flex;overflow-x:auto;gap:8px;padding:12px 15px;
- background:var(--bg);position:sticky;top:65px;z-index:4;
- border-bottom:1px solid var(--border);
-}
-nav button{
- white-space:nowrap;width:auto;margin:0;
- background:var(--panel2);color:white;padding:11px 15px;
-}
-nav button.active{background:var(--green);color:#172014}
-button{
- width:100%;border:0;border-radius:11px;padding:14px;
- background:var(--green);color:#172014;font-weight:800;
- font-size:15px;margin-top:12px;cursor:pointer;
-}
-button.secondary{background:var(--panel2);color:white}
-h1{font-size:27px;margin:8px 0}
-h2{font-size:19px}
-p{color:var(--muted);line-height:1.5}
-label{display:block;margin:14px 0 7px;color:#dce5d8}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:16px;padding:16px;margin:13px 0;
-}
-.hero{
- background:linear-gradient(135deg,#293d25,#18231b);
- border:1px solid #506b42;border-radius:20px;
- padding:23px;margin:18px 0;
-}
-.hero h2{font-size:28px;color:var(--green)}
-.tag{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.metric{font-size:24px;font-weight:800;color:var(--green);overflow-wrap:anywhere}
-.small{font-size:12px;color:var(--muted)}
-section{display:none;scroll-margin-top:130px}
-.stat{background:var(--panel2);padding:13px;border-radius:12px}
-.food-title{font-size:18px;font-weight:800}
-.result{display:none}
-footer{text-align:center;color:var(--muted);padding:30px}
-.hidden{display:none!important}
-</style>
-</head>
+  // INDIAN FOODS (41–100)
+  [41,"Idli","ઇડલી","इडली","Indian",100,145,4,30,0.5,"vegetarian"],
+  [42,"Plain Dosa","સાદો ઢોસો","सादा डोसा","Indian",100,168,4,28,4,"vegetarian"],
+  [43,"Masala Dosa","મસાલા ઢોસા","मसाला डोसा","Indian",150,210,5,30,8,"vegetarian"],
+  [44,"Medu Vada","મેડુ વડા","मेदु वड़ा","Indian",100,280,8,30,14,"vegetarian"],
+  [45,"Sambar","સાંભાર","सांभर","Indian",150,75,4,12,1.5,"vegetarian"],
+  [46,"Coconut Chutney","નાળિયેરની ચટણી","नारियल की चटनी","Indian",30,300,3,12,28,"vegetarian"],
+  [47,"Poha","પૌંઆ","पोहा","Indian",150,180,4,30,5,"vegetarian"],
+  [48,"Upma","ઉપમા","उपमा","Indian",150,150,4,25,4,"vegetarian"],
+  [49,"Aloo Paratha","આલુ પરાઠા","आलू पराठा","Indian",100,260,6,38,9,"vegetarian"],
+  [50,"Paneer Paratha","પનીર પરાઠા","पनीर पराठा","Indian",100,290,10,35,12,"vegetarian"],
+  [51,"Plain Paratha","સાદો પરાઠો","सादा पराठा","Indian",100,300,7,42,12,"vegetarian"],
+  [52,"Palak Paneer","પાલક પનીર","पालक पनीर","Indian",150,170,8,8,12,"vegetarian"],
+  [53,"Paneer Butter Masala","પનીર બટર મસાલા","पनीर बटर मसाला","Indian",150,240,10,10,18,"vegetarian"],
+  [54,"Matar Paneer","મટર પનીર","मटर पनीर","Indian",150,160,8,12,9,"vegetarian"],
+  [55,"Chole","છોલે","छोले","Indian",150,165,8,25,4,"vegetarian"],
+  [56,"Rajma","રાજમા","राजमा","Indian",150,140,8,23,2,"vegetarian"],
+  [57,"Dal Tadka","દાળ તડકા","दाल तड़का","Indian",150,130,7,18,4,"vegetarian"],
+  [58,"Dal Makhani","દાલ મખની","दाल मखनी","Indian",150,180,7,20,8,"vegetarian"],
+  [59,"Jeera Rice","જીરા રાઈસ","जीरा राइस","Indian",150,160,3,30,3,"vegetarian"],
+  [60,"Steamed Rice","ભાત","उबले चावल","Indian",150,130,2.7,28,0.3,"vegetarian"],
+  [61,"Vegetable Pulao","વેજ પુલાવ","वेज पुलाव","Indian",150,160,4,28,4,"vegetarian"],
+  [62,"Veg Biryani","વેજ બિરયાની","वेज बिरयानी","Indian",150,180,4,30,5,"vegetarian"],
+  [63,"Chicken Biryani","ચિકન બિરયાની","चिकन बिरयानी","Indian",150,200,10,25,7,"non-vegetarian"],
+  [64,"Chicken Curry","ચિકન કરી","चिकन करी","Indian",150,165,18,5,8,"non-vegetarian"],
+  [65,"Tandoori Chicken","તંદૂરી ચિકન","तंदूरी चिकन","Indian",150,190,27,3,8,"non-vegetarian"],
+  [66,"Butter Chicken","બટર ચિકન","बटर चिकन","Indian",150,240,18,8,15,"non-vegetarian"],
+  [67,"Egg Bhurji","ઈંડા ભુર્જી","अंडा भुर्जी","Indian",100,180,12,3,13,"non-vegetarian"],
+  [68,"Boiled Egg","બાફેલું ઈંડું","उबला अंडा","Indian",50,155,13,1,11,"non-vegetarian"],
+  [69,"Omelette","ઓમલેટ","ऑमलेट","Indian",100,190,11,2,15,"non-vegetarian"],
+  [70,"Fish Curry","માછલીની કરી","मछली करी","Indian",150,140,17,5,6,"non-vegetarian"],
+  [71,"Roti","રોટી","रोटी","Indian",40,270,8,50,3,"vegetarian"],
+  [72,"Naan","નાન","नान","Indian",100,300,9,50,7,"vegetarian"],
+  [73,"Butter Naan","બટર નાન","बटर नान","Indian",100,330,8,49,10,"vegetarian"],
+  [74,"Pav Bhaji","પાવભાજી","पाव भाजी","Indian",200,180,4,27,7,"vegetarian"],
+  [75,"Misal Pav","મિસળ પાવ","मिसल पाव","Indian",200,190,8,25,7,"vegetarian"],
+  [76,"Vada Pav","વડાપાવ","वड़ा पाव","Indian",100,290,6,38,12,"vegetarian"],
+  [77,"Samosa","સમોસા","समोसा","Indian",100,300,6,35,16,"vegetarian"],
+  [78,"Kachori","કચોરી","कचौरी","Indian",100,350,8,38,19,"vegetarian"],
+  [79,"Pani Puri","પાણીપુરી","पानी पूरी","Indian",100,210,4,32,8,"vegetarian"],
+  [80,"Bhel Puri","ભેળપુરી","भेलपुरी","Indian",100,180,5,32,4,"vegetarian"],
+  [81,"Sev Puri","સેવપુરી","सेवपुरी","Indian",100,250,5,32,11,"vegetarian"],
+  [82,"Dahi Puri","દહીંપુરી","दहीपुरी","Indian",100,220,6,30,8,"vegetarian"],
+  [83,"Aloo Tikki","આલુ ટિક્કી","आलू टिक्की","Indian",100,180,3,27,7,"vegetarian"],
+  [84,"Vegetable Cutlet","વેજ કટલેટ","वेज कटलेट","Indian",100,210,5,25,10,"vegetarian"],
+  [85,"Besan Chilla","બેસન ચીલા","बेसन चीला","Indian",100,180,9,22,6,"vegetarian"],
+  [86,"Moong Dal Chilla","મગદાળ ચીલા","मूंग दाल चीला","Indian",100,160,10,22,4,"vegetarian"],
+  [87,"Rava Idli","રવા ઇડલી","रवा इडली","Indian",100,190,5,30,5,"vegetarian"],
+  [88,"Appam","અપ્પમ","अप्पम","Indian",100,120,2,25,1,"vegetarian"],
+  [89,"Uttapam","ઉત્તપમ","उत्तपम","Indian",100,180,5,30,5,"vegetarian"],
+  [90,"Lemon Rice","લીંબુ ભાત","नींबू चावल","Indian",150,170,3,30,4,"vegetarian"],
+  [91,"Curd Rice","દહીં ભાત","दही चावल","Indian",150,140,4,25,3,"vegetarian"],
+  [92,"Vegetable Khichdi","વેજ ખીચડી","वेज खिचड़ी","Indian",150,130,5,23,2,"vegetarian"],
+  [93,"Aloo Gobi","આલુ ગોબી","आलू गोभी","Indian",150,110,3,15,5,"vegetarian"],
+  [94,"Mixed Vegetable Curry","મિક્સ વેજ કરી","मिक्स वेज करी","Indian",150,120,4,14,6,"vegetarian"],
+  [95,"Baingan Bharta","રીંગણ ભરતા","बैंगन भरता","Indian",150,110,3,12,6,"vegetarian"],
+  [96,"Bhindi Masala","ભીંડા મસાલા","भिंडी मसाला","Indian",150,120,3,13,7,"vegetarian"],
+  [97,"Palak Dal","પાલક દાળ","पालक दाल","Indian",150,115,7,15,3,"vegetarian"],
+  [98,"Aloo Matar","આલુ મટર","आलू मटर","Indian",150,130,4,18,5,"vegetarian"],
+  [99,"Mushroom Masala","મશરૂમ મસાલા","मशरूम मसाला","Indian",150,115,5,9,6,"vegetarian"],
+  [100,"Vegetable Raita","વેજ રાયતું","वेज रायता","Indian",100,75,4,8,3,"vegetarian"],
 
-<body>
+  // PROTEIN, DAIRY AND EVERYDAY FOODS (101–140)
+  [101,"Milk Toned","ટોન્ડ દૂધ","टोन्ड दूध","Dairy",200,58,3,4.8,3,"vegetarian"],
+  [102,"Skimmed Milk","સ્કિમ્ડ દૂધ","स्किम्ड दूध","Dairy",200,35,3.4,5,0.2,"vegetarian"],
+  [103,"Whole Milk","ફુલ ક્રીમ દૂધ","फुल क्रीम दूध","Dairy",200,61,3.2,4.8,3.3,"vegetarian"],
+  [104,"Plain Curd","સાદું દહીં","सादा दही","Dairy",100,98,3.5,4.7,5,"vegetarian"],
+  [105,"Buttermilk","છાશ","छाछ","Dairy",200,40,2,4,1,"vegetarian"],
+  [106,"Paneer","પનીર","पनीर","Dairy",100,265,18,3.5,20,"vegetarian"],
+  [107,"Low Fat Paneer","લો ફેટ પનીર","लो फैट पनीर","Dairy",100,150,20,4,6,"vegetarian"],
+  [108,"Cheddar Cheese","ચેડર ચીઝ","चेडर चीज़","Dairy",30,403,25,1.3,33,"vegetarian"],
+  [109,"Mozzarella Cheese","મોઝરેલા ચીઝ","मोज़रेला चीज़","Dairy",30,280,28,3,17,"vegetarian"],
+  [110,"Greek Yogurt","ગ્રીક યોગર્ટ","ग्रीक योगर्ट","Dairy",100,97,9,4,5,"vegetarian"],
+  [111,"Whey Protein Powder","વ્હે પ્રોટીન","व्हे प्रोटीन","Protein",30,400,80,8,6,"vegetarian"],
+  [112,"Boiled Chickpeas","બાફેલા ચણા","उबले चने","Protein",100,164,8.9,27.4,2.6,"vegetarian"],
+  [113,"Boiled Kidney Beans","બાફેલા રાજમા","उबले राजमा","Protein",100,127,8.7,22.8,0.5,"vegetarian"],
+  [114,"Boiled Moong","બાફેલા મગ","उबले मूंग","Protein",100,105,7,19,0.4,"vegetarian"],
+  [115,"Boiled Lentils","બાફેલી દાળ","उबली दाल","Protein",100,116,9,20,0.4,"vegetarian"],
+  [116,"Roasted Chana","શેકેલા ચણા","भुना चना","Protein",30,380,20,60,6,"vegetarian"],
+  [117,"Peanuts","મગફળી","मूंगफली","Protein",30,567,26,16,49,"vegetarian"],
+  [118,"Almonds","બદામ","बादाम","Protein",30,579,21,22,50,"vegetarian"],
+  [119,"Walnuts","અખરોટ","अखरोट","Protein",30,654,15,14,65,"vegetarian"],
+  [120,"Cashews","કાજુ","काजू","Protein",30,553,18,30,44,"vegetarian"],
+  [121,"Pistachios","પીસ્તા","पिस्ता","Protein",30,562,20,28,45,"vegetarian"],
+  [122,"Pumpkin Seeds","કોળાના બીજ","कद्दू के बीज","Protein",30,559,30,11,49,"vegetarian"],
+  [123,"Chia Seeds","ચિયા બીજ","चिया बीज","Protein",15,486,17,42,31,"vegetarian"],
+  [124,"Flax Seeds","અળસીના બીજ","अलसी के बीज","Protein",15,534,18,29,42,"vegetarian"],
+  [125,"Soybean Boiled","બાફેલા સોયાબીન","उबले सोयाबीन","Protein",100,173,17,10,9,"vegetarian"],
+  [126,"Tofu","ટોફુ","टोफू","Protein",100,76,8,2,4.8,"vegetarian"],
+  [127,"Tempeh","ટેમ્પે","टेम्पे","Protein",100,193,20,9,11,"vegetarian"],
+  [128,"Sattu","સત્તુ","सत्तू","Protein",30,400,20,60,7,"vegetarian"],
+  [129,"Besan","બેસન","बेसन","Protein",30,387,22,58,7,"vegetarian"],
+  [130,"Moong Dal Dry","મગની દાળ","मूंग दाल","Protein",100,347,24,63,1.2,"vegetarian"],
+  [131,"Masoor Dal Dry","મસૂર દાળ","मसूर दाल","Protein",100,352,25,60,1.1,"vegetarian"],
+  [132,"Toor Dal Dry","તુવેર દાળ","अरहर दाल","Protein",100,343,22,63,1.5,"vegetarian"],
+  [133,"Oats","ઓટ્સ","ओट्स","Breakfast",40,389,17,66,7,"vegetarian"],
+  [134,"Whole Wheat Bread","ઘઉંની બ્રેડ","गेहूं की ब्रेड","Breakfast",30,247,13,41,4,"vegetarian"],
+  [135,"Brown Bread","બ્રાઉન બ્રેડ","ब्राउन ब्रेड","Breakfast",30,250,9,43,4,"vegetarian"],
+  [136,"Peanut Butter","પીનટ બટર","पीनट बटर","Protein",20,588,25,20,50,"vegetarian"],
+  [137,"Boiled Sweet Potato","બાફેલું શક્કરિયું","उबला शकरकंद","Vegetables",100,86,1.6,20,0.1,"vegetarian"],
+  [138,"Boiled Potato","બાફેલા બટાકા","उबले आलू","Vegetables",100,87,1.9,20,0.1,"vegetarian"],
+  [139,"Corn","મકાઈ","मक्का","Vegetables",100,96,3.4,21,1.5,"vegetarian"],
+  [140,"Green Peas","લીલા વટાણા","हरे मटर","Vegetables",100,81,5.4,14,0.4,"vegetarian"],
 
-<header>
- <div class="logo">BODY<span>360</span></div>
- <select id="language" onchange="setLanguage(this.value)">
-  <option value="en">English</option>
-  <option value="gu">ગુજરાતી</option>
-  <option value="hi">हिन्दी</option>
- </select>
-</header>
+  // FRUITS AND VEGETABLES (141–170)
+  [141,"Apple","સફરજન","सेब","Fruits",150,52,0.3,14,0.2,"vegetarian"],
+  [142,"Banana","કેળું","केला","Fruits",100,89,1.1,23,0.3,"vegetarian"],
+  [143,"Mango","કેરી","आम","Fruits",150,60,0.8,15,0.4,"vegetarian"],
+  [144,"Papaya","પપૈયું","पपीता","Fruits",150,43,0.5,11,0.3,"vegetarian"],
+  [145,"Guava","જામફળ","अमरूद","Fruits",100,68,2.6,14,1,"vegetarian"],
+  [146,"Orange","સંતરું","संतरा","Fruits",130,47,0.9,12,0.1,"vegetarian"],
+  [147,"Pomegranate","દાડમ","अनार","Fruits",100,83,1.7,19,1.2,"vegetarian"],
+  [148,"Watermelon","તરબૂચ","तरबूज","Fruits",200,30,0.6,8,0.2,"vegetarian"],
+  [149,"Muskmelon","ટેટી","खरबूजा","Fruits",150,34,0.8,8,0.2,"vegetarian"],
+  [150,"Pineapple","અનાનસ","अनानास","Fruits",100,50,0.5,13,0.1,"vegetarian"],
+  [151,"Grapes","દ્રાક્ષ","अंगूर","Fruits",100,69,0.7,18,0.2,"vegetarian"],
+  [152,"Chikoo","ચીકુ","चीकू","Fruits",100,83,0.4,20,1.1,"vegetarian"],
+  [153,"Strawberry","સ્ટ્રોબેરી","स्ट्रॉबेरी","Fruits",100,32,0.7,8,0.3,"vegetarian"],
+  [154,"Dates","ખજૂર","खजूर","Fruits",30,282,2.5,75,0.4,"vegetarian"],
+  [155,"Coconut Fresh","તાજું નાળિયેર","ताजा नारियल","Fruits",30,354,3.3,15,33,"vegetarian"],
+  [156,"Cucumber","કાકડી","खीरा","Vegetables",100,15,0.7,3.6,0.1,"vegetarian"],
+  [157,"Tomato","ટામેટું","टमाटर","Vegetables",100,18,0.9,3.9,0.2,"vegetarian"],
+  [158,"Carrot","ગાજર","गाजर","Vegetables",100,41,0.9,10,0.2,"vegetarian"],
+  [159,"Spinach","પાલક","पालक","Vegetables",100,23,2.9,3.6,0.4,"vegetarian"],
+  [160,"Cauliflower","ફૂલકોબી","फूलगोभी","Vegetables",100,25,1.9,5,0.3,"vegetarian"],
+  [161,"Cabbage","કોબી","पत्ता गोभी","Vegetables",100,25,1.3,6,0.1,"vegetarian"],
+  [162,"Broccoli","બ્રોકોલી","ब्रोकली","Vegetables",100,34,2.8,7,0.4,"vegetarian"],
+  [163,"Bottle Gourd","દૂધી","लौकी","Vegetables",100,14,0.6,3.4,0.02,"vegetarian"],
+  [164,"Bitter Gourd","કારેલું","करेला","Vegetables",100,17,1,3.7,0.2,"vegetarian"],
+  [165,"Lady Finger","ભીંડા","भिंडी","Vegetables",100,33,1.9,7.5,0.2,"vegetarian"],
+  [166,"Brinjal","રીંગણ","बैंगन","Vegetables",100,25,1,6,0.2,"vegetarian"],
+  [167,"Beetroot","બીટ","चुकंदर","Vegetables",100,43,1.6,10,0.2,"vegetarian"],
+  [168,"Onion","ડુંગળી","प्याज","Vegetables",100,40,1.1,9.3,0.1,"vegetarian"],
+  [169,"Capsicum","સિમલા મરચું","शिमला मिर्च","Vegetables",100,20,0.9,4.6,0.2,"vegetarian"],
+  [170,"Mushroom","મશરૂમ","मशरूम","Vegetables",100,22,3.1,3.3,0.3,"vegetarian"],
 
-<nav id="navigation">
- <button class="active" data-page="home" onclick="go('home',this)">Home</button>
- <button data-page="body" onclick="go('body',this)">My Body</button>
- <button data-page="goals" onclick="go('goals',this)">Goals</button>
- <button data-page="foods" onclick="go('foods',this)">Food</button>
- <button data-page="workout" onclick="go('workout',this)">Workout</button>
- <button data-page="progress" onclick="go('progress',this)">Progress</button>
-</nav>
-
-<main>
-
-<!-- HOME -->
-<section id="home">
- <div class="tag">YOUR BODY. YOUR RULES.</div>
- <h1 data-i18n="welcome">Welcome to BODY360</h1>
- <p data-i18n="subtitle">Your personal fitness and nutrition companion.</p>
-
- <div class="hero">
-  <div class="tag">BODY360 TRANSFORMATION</div>
-  <h2>BUILD YOUR BEST SELF.</h2>
-  <p>Eat smarter. Train better. Track your progress.</p>
-  <button onclick="go('body')">Set up my profile</button>
- </div>
-
- <h2>Your body overview</h2>
- <div class="grid">
-  <div class="stat"><p>BMI</p><div class="metric" id="dashBMI">--</div></div>
-  <div class="stat"><p>Weight</p><div class="metric" id="dashWeight">--</div></div>
-  <div class="stat"><p>Maintenance kcal</p><div class="metric" id="dashTDEE">--</div></div>
-  <div class="stat"><p>Daily protein</p><div class="metric" id="dashProtein">--</div></div>
- </div>
-
- <div class="card">
-  <h2>Your current goal</h2>
-  <div id="dashGoal">Set your fitness goal to get started.</div>
-  <button class="secondary" onclick="go('goals')">Manage goals</button>
- </div>
-
- <div class="card">
-  <h2>Explore BODY360</h2>
-  <p>Discover recipes, nutrition and exercise plans.</p>
-  <button onclick="go('foods')">Explore food library</button>
-  <button class="secondary" onclick="go('workout')">Explore workouts</button>
- </div>
-</section>
-
-<!-- BODY PROFILE -->
-<section id="body">
- <div class="tag">YOUR PERSONAL PROFILE</div>
- <h1>My Body</h1>
- <p>Enter your details to calculate your body and nutrition requirements.</p>
-
- <div class="card">
-  <label>Age (years)</label>
-  <input id="age" type="number" min="15" max="100" placeholder="Example: 26">
-
-  <label>Sex used for calorie equation</label>
-  <select id="sex">
-   <option value="male">Male</option>
-   <option value="female">Female</option>
-  </select>
-
-  <label>Height (cm)</label>
-  <input id="height" type="number" placeholder="Example: 170">
-
-  <label>Weight (kg)</label>
-  <input id="weight" type="number" step="0.1" placeholder="Example: 86">
-
-  <label>Activity level</label>
-  <select id="activity">
-   <option value="1.2">Sedentary</option>
-   <option value="1.375">Light activity</option>
-   <option value="1.55">Moderate activity</option>
-   <option value="1.725">Very active</option>
-   <option value="1.9">Extremely active</option>
-  </select>
-
-  <button onclick="calculate()">Calculate my body</button>
- </div>
-
- <div class="card result" id="bodyResults">
-  <h2>Your body report</h2>
-  <div class="grid">
-   <div class="stat"><p>BMI</p><div class="metric" id="bmi">--</div></div>
-   <div class="stat"><p>BMR kcal</p><div class="metric" id="bmr">--</div></div>
-   <div class="stat"><p>Maintenance kcal</p><div class="metric" id="tdee">--</div></div>
-   <div class="stat"><p>Protein range</p><div class="metric" id="protein">--</div></div>
-  </div>
-  <p id="bmiStatus"></p>
-  <p class="small">Calculations are estimates, not medical diagnoses or personalised medical advice.</p>
- </div>
-</section>
-
-<!-- GOALS -->
-<section id="goals">
- <div class="tag">YOUR TRANSFORMATION</div>
- <h1>Fitness Goals</h1>
- <div class="card">
-  <label>Choose your main goal</label>
-  <select id="goal">
-   <option value="Fat loss">Fat loss</option>
-   <option value="Weight loss">Weight loss</option>
-   <option value="Muscle building">Muscle building</option>
-   <option value="Body recomposition">Body recomposition</option>
-   <option value="General fitness">General fitness</option>
-  </select>
-
-  <label>Target weight (kg)</label>
-  <input id="targetWeight" type="number" step="0.1" placeholder="Example: 70">
-
-  <label>Preferred training place</label>
-  <select id="trainingPlace">
-   <option value="Gym">Gym</option>
-   <option value="Home">Home</option>
-   <option value="Both">Both</option>
-  </select>
-
-  <button onclick="saveGoal()">Save my goal</button>
-  <p id="goalStatus"></p>
- </div>
-</section>
-
-<!-- FOOD LIBRARY -->
-<section id="foods">
- <div class="tag">NUTRITION LIBRARY</div>
- <h1>Food Database</h1>
- <p>Explore Gujarati, Indian and international foods.</p>
-
- <div class="card">
-  <label>Search food</label>
-  <input id="foodSearch" type="search"
-   placeholder="Search roti, dal, paneer..."
-   oninput="renderFoods()">
-
-  <label>Category</label>
-  <select id="foodCategory" onchange="renderFoods()">
-   <option value="All">All foods</option>
-   <option value="Gujarati">Gujarati</option>
-   <option value="Indian">Indian</option>
-   <option value="International">International</option>
-  </select>
-
-  <label>Food type</label>
-  <select id="foodType" onchange="renderFoods()">
-   <option value="All">All types</option>
-   <option value="vegetarian">Vegetarian</option>
-   <option value="non-vegetarian">Non-vegetarian</option>
-  </select>
- </div>
-
- <p id="foodCount" class="small"></p>
- <div id="foodResults"></div>
-</section>
-
-<!-- WORKOUT -->
-<section id="workout">
- <div class="tag">TRAIN WITH PURPOSE</div>
- <h1>Workout Centre</h1>
- <p>Explore different training styles.</p>
-
- <div class="card">
-  <h2>🏋️ Muscle Building</h2>
-  <p>Strength training, progressive overload and recovery.</p>
-  <p>Examples: Squats, bench press, rows and shoulder press.</p>
- </div>
- <div class="card">
-  <h2>🔥 Fat Loss</h2>
-  <p>Strength training, walking and appropriate cardio.</p>
-  <p>Examples: Brisk walking, cycling and resistance exercises.</p>
- </div>
- <div class="card">
-  <h2>🏠 Home Fitness</h2>
-  <p>Bodyweight training for home.</p>
-  <p>Examples: Squats, wall push-ups, lunges and planks.</p>
- </div>
- <div class="card">
-  <h2>💪 General Fitness</h2>
-  <p>Build endurance, mobility, strength and healthy habits.</p>
- </div>
- <p class="small">These are exercise categories, not yet personalised workout prescriptions.</p>
-</section>
-
-<!-- PROGRESS -->
-<section id="progress">
- <div class="tag">YOUR JOURNEY</div>
- <h1>Progress Tracker</h1>
- <p>Record your weight and monitor your changes over time.</p>
-
- <div class="card">
-  <label>Today's weight (kg)</label>
-  <input id="progressWeight" type="number" step="0.1" placeholder="Enter weight">
-  <label>Waist measurement (cm) (optional)</label>
-  <input id="waist" type="number" step="0.1" placeholder="Enter waist">
-  <button onclick="addProgress()">Save today's progress</button>
-  <p id="progressStatus"></p>
- </div>
-
- <div class="card">
-  <h2>Weight history</h2>
-  <div id="history"></div>
- </div>
-</section>
-
-</main>
-
-<footer>BODY360 · Your body, your journey.</footer>
-
-<!-- FOOD DATA -->
-<script src="foods.js"></script>
-
-<script>
-const translations = {
- en:{
-  welcome:"Welcome to BODY360",
-  subtitle:"Your personal fitness and nutrition companion."
- },
- gu:{
-  welcome:"BODY360 માં આપનું સ્વાગત છે",
-  subtitle:"તમારી વ્યક્તિગત ફિટનેસ અને પોષણ સહાયક."
- },
- hi:{
-  welcome:"BODY360 में आपका स्वागत है",
-  subtitle:"आपका व्यक्तिगत फिटनेस और पोषण साथी।"
- }
-};
-
-function setLanguage(lang){
- localStorage.setItem("body360Language",lang);
- document.getElementById("welcome").textContent=translations[lang].welcome;
- document.getElementById("subtitle").textContent=translations[lang].subtitle;
-}
-
-function go(id,button){
- document.querySelectorAll("main section").forEach(s=>s.style.display="none");
- document.getElementById(id).style.display="block";
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- const active=button || document.querySelector('[data-page="'+id+'"]');
- if(active)active.classList.add("active");
- window.scrollTo(0,0);
-}
-
-function calculate(){
- const age=Number(document.getElementById("age").value);
- const height=Number(document.getElementById("height").value);
- const weight=Number(document.getElementById("weight").value);
- const sex=document.getElementById("sex").value;
- const activity=Number(document.getElementById("activity").value);
-
- if(!age||!height||!weight||age<15||age>100||height<100||height>250||weight<25||weight>350){
-  alert("Please enter valid age, height and weight.");
-  return;
- }
-
- const bmi=weight/((height/100)**2);
- const bmr=10*weight+6.25*height-5*age+(sex==="male"?5:-161);
- const tdee=bmr*activity;
- const low=Math.round(weight*1.2);
- const high=Math.round(weight*1.6);
-
- document.getElementById("bmi").textContent=bmi.toFixed(1);
- document.getElementById("bmr").textContent=Math.round(bmr);
- document.getElementById("tdee").textContent=Math.round(tdee);
- document.getElementById("protein").textContent=low+"–"+high+"g";
-
- document.getElementById("bmiStatus").textContent=
- bmi<18.5?"BMI: Underweight range":
- bmi<25?"BMI: Healthy range":
- bmi<30?"BMI: Overweight range":"BMI: Obesity range";
-
- document.getElementById("bodyResults").style.display="block";
-
- const profile={age,height,weight,sex,activity,bmi,bmr,tdee,low,high};
- localStorage.setItem("body360Profile",JSON.stringify(profile));
- updateDashboard();
-}
-
-function saveGoal(){
- const data={
-  goal:document.getElementById("goal").value,
-  target:document.getElementById("targetWeight").value,
-  place:document.getElementById("trainingPlace").value
- };
- localStorage.setItem("body360Goal",JSON.stringify(data));
- document.getElementById("goalStatus").textContent="Your goal has been saved!";
- updateDashboard();
-}
-
-function updateDashboard(){
- const p=JSON.parse(localStorage.getItem("body360Profile")||"null");
- if(p){
-  document.getElementById("dashBMI").textContent=p.bmi.toFixed(1);
-  document.getElementById("dashWeight").textContent=p.weight+" kg";
-  document.getElementById("dashTDEE").textContent=Math.round(p.tdee);
-  document.getElementById("dashProtein").textContent=p.low+"–"+p.high+"g";
- }
- const g=JSON.parse(localStorage.getItem("body360Goal")||"null");
- if(g){
-  document.getElementById("dashGoal").textContent=
-   g.goal+" · Target: "+(g.target||"Not set")+" kg";
- }
-}
-
-function renderFoods(){
- const all=window.BODY360_FOODS||[];
- const search=document.getElementById("foodSearch").value.trim().toLowerCase();
- const category=document.getElementById("foodCategory").value;
- const type=document.getElementById("foodType").value;
-
- const results=all.filter(f=>{
-  const name=[f.name,f.gu,f.hi].filter(Boolean).join(" ").toLowerCase();
-  return name.includes(search)&&
-   (category==="All"||f.category===category)&&
-   (type==="All"||f.type===type);
- });
-
- document.getElementById("foodCount").textContent=results.length+" foods found";
-
- const container=document.getElementById("foodResults");
-
- if(!all.length){
-  container.textContent="Food database could not load. Please check foods.js.";
-  return;
- }
-
- container.innerHTML=results.map(f=>{
-  const serving=Number(f.serving)||100;
-  const factor=serving/100;
-  const lang=document.getElementById("language").value;
-  const name=lang==="gu"?(f.gu||f.name):lang==="hi"?(f.hi||f.name):f.name;
-
-  const kcal=Math.round(f.kcal*factor);
-  const protein=(f.protein*factor).toFixed(1);
-  const carbs=(f.carbs*factor).toFixed(1);
-  const fat=(f.fat*factor).toFixed(1);
-
-  return `<div class="card">
-   <div class="tag">${f.category}</div>
-   <div class="food-title"></div>
-   <p>${serving} g serving</p>
-   <div class="grid">
-    <div class="stat"><div class="metric">${kcal}</div><p>Calories kcal</p></div>
-    <div class="stat"><div class="metric">${protein}g</div><p>Protein</p></div>
-    <div class="stat"><div class="metric">${carbs}g</div><p>Carbohydrates</p></div>
-    <div class="stat"><div class="metric">${fat}g</div><p>Fat</p></div>
-   </div>
-  </div>`;
- }).join("");
-
- container.querySelectorAll(".food-title").forEach((el,i)=>{
-  el.textContent=(()=> {
-   const f=results[i],lang=document.getElementById("language").value;
-   return lang==="gu"?(f.gu||f.name):lang==="hi"?(f.hi||f.name):f.name;
-  })();
- });
-
- if(!results.length)container.textContent="No foods found. Try another search.";
-}
-
-function addProgress(){
- const weight=Number(document.getElementById("progressWeight").value);
- const waist=Number(document.getElementById("waist").value);
- if(!weight||weight<25||weight>350){
-  alert("Please enter a valid weight.");
-  return;
- }
- const history=JSON.parse(localStorage.getItem("body360History")||"[]");
- history.push({
-  date:new Date().toLocaleDateString(),
-  weight,waist:waist||null
- });
- localStorage.setItem("body360History",JSON.stringify(history));
- document.getElementById("progressStatus").textContent="Progress saved successfully!";
- document.getElementById("progressWeight").value="";
- document.getElementById("waist").value="";
- renderHistory();
-}
-
-function renderHistory(){
- const history=JSON.parse(localStorage.getItem("body360History")||"[]");
- document.getElementById("history").innerHTML=history.length?
- history.slice().reverse().map(h=>
-  `<div class="stat" style="margin:8px 0">
-   <strong>${h.weight} kg</strong>
-   <span class="small"> · ${h.date}</span>
-   ${h.waist?'<p>Waist: '+h.waist+' cm</p>':""}
-  </div>`
- ).join(""):"No progress records yet.";
-}
-
-const savedProfile=JSON.parse(localStorage.getItem("body360Profile")||"null");
-if(savedProfile){
- ["age","height","weight","sex","activity"].forEach(k=>{
-  document.getElementById(k).value=savedProfile[k];
- });
- document.getElementById("bodyResults").style.display="block";
- document.getElementById("bmi").textContent=savedProfile.bmi.toFixed(1);
- document.getElementById("bmr").textContent=Math.round(savedProfile.bmr);
- document.getElementById("tdee").textContent=Math.round(savedProfile.tdee);
- document.getElementById("protein").textContent=savedProfile.low+"–"+savedProfile.high+"g";
-}
-
-const savedGoal=JSON.parse(localStorage.getItem("body360Goal")||"null");
-if(savedGoal){
- document.getElementById("goal").value=savedGoal.goal;
- document.getElementById("targetWeight").value=savedGoal.target;
- document.getElementById("trainingPlace").value=savedGoal.place;
-}
-
-const lang=localStorage.getItem("body360Language")||"en";
-document.getElementById("language").value=lang;
-setLanguage(lang);
-updateDashboard();
-renderHistory();
-go("home");
-</script>
-</body>
-</html>
+  // INTERNATIONAL FOODS (171–200)
+  [171,"Whole Wheat Pasta Cooked","ઘઉંનું પાસ્તા","होल व्हीट पास्ता","International",150,149,5.5,30,1.1,"vegetarian"],
+  [172,"White Pasta Cooked","સફેદ પાસ્તા","सफेद पास्ता","International",150,158,5.8,31,0.9,"vegetarian"],
+  [173,"Vegetable Pizza","વેજ પિઝા","वेज पिज्जा","International",100,250,11,30,10,"vegetarian"],
+  [174,"Margherita Pizza","માર્ઘેરિતા પિઝા","मार्घेरिटा पिज्जा","International",100,260,11,33,10,"vegetarian"],
+  [175,"Veg Burger","વેજ બર્ગર","वेज बर्गर","International",150,250,8,32,10,"vegetarian"],
+  [176,"Grilled Cheese Sandwich","ચીઝ સેન્ડવિચ","चीज़ सैंडविच","International",100,300,12,30,15,"vegetarian"],
+  [177,"Vegetable Sandwich","વેજ સેન્ડવિચ","वेज सैंडविच","International",100,220,7,35,6,"vegetarian"],
+  [178,"Caesar Salad","સીઝર સલાડ","सीज़र सलाद","International",150,150,6,10,9,"vegetarian"],
+  [179,"Greek Salad","ગ્રીક સલાડ","ग्रीक सलाद","International",150,100,4,8,6,"vegetarian"],
+  [180,"Hummus","હમસ","हम्मस","International",50,166,8,14,10,"vegetarian"],
+  [181,"Falafel","ફલાફેલ","फलाफल","International",100,330,13,32,18,"vegetarian"],
+  [182,"Vegetable Soup","વેજિટેબલ સૂપ","वेजिटेबल सूप","International",200,40,2,7,1,"vegetarian"],
+  [183,"Tomato Soup","ટામેટાંનું સૂપ","टमाटर सूप","International",200,35,1.5,7,0.5,"vegetarian"],
+  [184,"Minestrone Soup","મિનેસ્ટ્રોન સૂપ","मिनेस्ट्रोन सूप","International",200,60,3,10,1,"vegetarian"],
+  [185,"Pancakes","પેનકેક","पैनकेक","International",100,227,6,28,10,"vegetarian"],
+  [186,"Waffles","વાફલ્સ","वॉफल्स","International",100,291,8,33,14,"vegetarian"],
+  [187,"Granola","ગ્રેનોલા","ग्रेनोला","International",40,471,10,64,20,"vegetarian"],
+  [188,"Cornflakes","કોર્નફ્લેક્સ","कॉर्नफ्लेक्स","International",30,357,7,84,0.4,"vegetarian"],
+  [189,"Quinoa Cooked","બાફેલી ક્વિનોઆ","उबला क्विनोआ","International",100,120,4.4,21,1.9,"vegetarian"],
+  [190,"Brown Rice Cooked","બ્રાઉન રાઈસ","ब्राउन राइस","International",150,123,2.7,26,1,"vegetarian"],
+  [191,"Grilled Chicken Breast","ગ્રિલ્ડ ચિકન","ग्रिल्ड चिकन","International",100,165,31,0,3.6,"non-vegetarian"],
+  [192,"Tuna","ટ્યૂના માછલી","टूना मछली","International",100,132,29,0,1,"non-vegetarian"],
+  [193,"Salmon","સૅલ્મન માછલી","सैल्मन मछली","International",100,208,20,0,13,"non-vegetarian"],
+  [194,"Prawn","ઝીંગા","झींगा","International",100,99,24,0.2,0.3,"non-vegetarian"],
+  [195,"Turkey Breast","ટર્કી બ્રેસ્ટ","टर्की ब्रेस्ट","International",100,135,30,0,1,"non-vegetarian"],
+  [196,"Chicken Wrap","ચિકન રેપ","चिकन रैप","International",150,210,15,24,6,"non-vegetarian"],
+  [197,"Vegetable Wrap","વેજ રેપ","वेज रैप","International",150,180,6,28,5,"vegetarian"],
+  [198,"Baked Potato","બેક કરેલું બટાકું","बेक किया आलू","International",150,93,2.5,21,0.1,"vegetarian"],
+  [199,"Avocado","એવોકાડો","एवोकाडो","International",100,160,2,9,15,"vegetarian"],
+  [200,"Dark Chocolate","ડાર્ક ચોકલેટ","डार्क चॉकलेट","International",30,598,8,46,43,"vegetarian"]
+].map(([id,name,gu,hi,category,serving,kcal,protein,carbs,fat,type]) => ({
+  id,
+  name,
+  gu,
+  hi,
+  category,
+  serving,
+  kcal,
+  protein,
+  carbs,
+  fat,
+  unit: "100g",
+  type
+}));
